@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nautica Finance | Controle Financeiro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Barra Lateral -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">⚓</div>
+                <div>
+                    <h2>Nautica</h2>
+                    <span>Gestão Financeira</span>
+                </div>
+            </div>
+
+            <div class="month-filter">
+                <label for="filter-type">Filtrar Visualização</label>
+                <select id="filter-type">
+                    <option value="all">Todas as movimentações</option>
+                    <option value="income">Apenas Receitas</option>
+                    <option value="expense">Apenas Despesas</option>
+                </select>
+            </div>
+
+            <div class="budget-widget">
+                <div class="budget-header">
+                    <span>Saúde do Saldo</span>
+                    <span id="health-percentage">100%</span>
+                </div>
+                <div class="progress-track">
+                    <div id="health-bar" class="progress-fill"></div>
+                </div>
+                <p class="budget-tip" id="budget-tip">Suas finanças estão equilibradas.</p>
+            </div>
+
+            <button id="clear-data-btn" class="btn-outline-danger">Limpar Todos os Dados</button>
+        </aside>
+
+        <!-- Conteúdo Principal -->
+        <main class="main-content">
+            <header class="top-header">
+                <div>
+                    <h1>Visão Geral</h1>
+                    <p>Acompanhe seu fluxo de caixa em tempo real</p>
+                </div>
+                <div class="date-badge" id="current-date"></div>
+            </header>
+
+            <!-- Cards de Resumo -->
+            <section class="kpi-grid">
+                <div class="kpi-card balance-card">
+                    <div class="kpi-top">
+                        <span>Saldo Atual</span>
+                        <span class="badge-icon">💎</span>
+                    </div>
+                    <h2 id="total-balance">R$ 0,00</h2>
+                    <small>Disponível em conta</small>
+                </div>
+
+                <div class="kpi-card income-card">
+                    <div class="kpi-top">
+                        <span>Receitas</span>
+                        <span class="badge-icon">↗</span>
+                    </div>
+                    <h2 id="total-income">R$ 0,00</h2>
+                    <small>Entradas acumuladas</small>
+                </div>
+
+                <div class="kpi-card expense-card">
+                    <div class="kpi-top">
+                        <span>Despesas</span>
+                        <span class="badge-icon">↘</span>
+                    </div>
+                    <h2 id="total-expense">R$ 0,00</h2>
+                    <small>Saídas acumuladas</small>
+                </div>
+            </section>
+
+            <!-- Área de Formulário + Gráfico de Categorias -->
+            <section class="workspace-grid">
+                <!-- Formulário de Nova Transação -->
+                <div class="panel form-panel">
+                    <h3>Nova Movimentação</h3>
+                    <form id="transaction-form">
+                        <div class="type-selector">
+                            <input type="radio" name="type" id="type-income" value="income" checked>
+                            <label for="type-income" class="type-btn income">Receita</label>
+
+                            <input type="radio" name="type" id="type-expense" value="expense">
+                            <label for="type-expense" class="type-btn expense">Despesa</label>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="description">Descrição</label>
+                            <input type="text" id="description" placeholder="Ex: Salário, Aluguel, Mercado..." required>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="amount">Valor (R$)</label>
+                                <input type="number" id="amount" step="0.01" min="0.01" placeholder="0,00" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="category">Categoria</label>
+                                <select id="category">
+                                    <option value="Salário">💼 Salário / Renda</option>
+                                    <option value="Investimentos">📈 Investimentos</option>
+                                    <option value="Moradia">🏠 Moradia</option>
+                                    <option value="Alimentação">🍽️ Alimentação</option>
+                                    <option value="Transporte">🚗 Transporte</option>
+                                    <option value="Lazer">🎯 Lazer & Outros</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="date">Data</label>
+                            <input type="date" id="date" required>
+                        </div>
+
+                        <button type="submit" class="btn-primary">Registrar Lançamento</button>
+                    </form>
+                </div>
+
+                <!-- Distribuição de Despesas -->
+                <div class="panel chart-panel">
+                    <h3>Distribuição de Gastos por Categoria</h3>
+                    <div id="category-bars" class="category-bars">
+                        <!-- Barras geradas via JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tabela de Histórico -->
+            <section class="panel history-panel">
+                <div class="history-header">
+                    <h3>Histórico de Transações</h3>
+                    <input type="text" id="search-input" placeholder="Buscar lançamento...">
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Descrição</th>
+                                <th>Categoria</th>
+                                <th>Data</th>
+                                <th>Valor</th>
+                                <th>Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transaction-list">
+                            <!-- Linhas geradas via JavaScript -->
+                        </tbody>
+                    </table>
+                    <div id="empty-state" class="empty-state">
+                        Nenhuma movimentação registrada ainda.
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
